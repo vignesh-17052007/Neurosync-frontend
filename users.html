@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users - NeuroSync</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+        body { 
+            background-color: #111; 
+            background-image: 
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg stroke='rgba(255,255,255,0.07)' stroke-width='1.5' fill='none'%3E%3Cpath d='M100 100L0 0M100 100L100 0M100 100L200 0M100 100L200 100M100 100L200 200M100 100L100 200M100 100L0 200M100 100L0 100'/%3E%3Cpath d='M30 30 Q65 15 100 30 Q135 15 170 30 Q185 65 170 100 Q185 135 170 170 Q135 185 100 170 Q65 185 30 170 Q15 135 30 100 Q15 65 30 30Z'/%3E%3Cpath d='M65 65 Q82.5 57.5 100 65 Q117.5 57.5 135 65 Q142.5 82.5 135 100 Q142.5 117.5 135 135 Q117.5 142.5 100 135 Q82.5 142.5 65 135 Q57.5 117.5 65 100 Q57.5 82.5 65 65Z'/%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        nav { 
+            background: linear-gradient(90deg, #b31b1b, #e23636, #0033cc); 
+            padding: 15px; 
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(226, 54, 54, 0.4);
+        }
+        
+        nav a { 
+            color: white; 
+            text-decoration: none; 
+            margin: 0 15px; 
+            font-size: 18px; 
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        
+        nav a:hover { 
+            color: #fff;
+            text-shadow: 0 0 10px #fff, 0 0 20px #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 40px auto;
+            background: rgba(20, 20, 20, 0.85);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(226, 54, 54, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(0, 51, 204, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        h1, h2, h3 { 
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            color: #e23636;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        h2 { color: #fff; }
+        
+        .form-group { margin-bottom: 15px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; color: #ddd; }
+        .form-group input { 
+            width: 100%; 
+            padding: 12px; 
+            background: #222;
+            color: #fff;
+            border: 1px solid #444; 
+            border-radius: 5px; 
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .form-group input[type="checkbox"] { width: auto; margin-left: 10px; }
+        .form-group input:focus {
+            outline: none;
+            border-color: #0033cc;
+            box-shadow: 0 0 8px rgba(0, 51, 204, 0.5);
+        }
+        
+        button {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #e23636, #b31b1b);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(226, 54, 54, 0.4);
+        }
+        
+        button:hover { 
+            background: linear-gradient(135deg, #0033cc, #002299);
+            box-shadow: 0 4px 15px rgba(0, 51, 204, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .delete-btn { 
+            background: #222; 
+            padding: 6px 12px; 
+            font-size: 14px; 
+            border: 1px solid #444;
+            color: white; 
+            border-radius: 3px; 
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .delete-btn:hover { background: #e23636; border-color: #e23636; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #1a1a1a; border-radius: 8px; overflow: hidden; }
+        th, td { border: 1px solid #333; padding: 12px; text-align: center; color: #ddd; }
+        th { background-color: #e23636; color: white; text-transform: uppercase; font-family: 'Oswald', sans-serif; letter-spacing: 1px; border-color: #b31b1b;}
+        tr:hover { background-color: #2a2a2a; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="users.html">Users</a>
+        <a href="sessions.html">Sessions</a>
+        <a href="readings.html">Readings</a>
+        <a href="plans.html">Plans</a>
+        <a href="scores.html">Scores</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <div class="container">
+        <h1>Users Dashboard</h1>
+        <h2>Add User</h2>
+        <form id="dataForm">
+            <div class="form-group"><label>Email:</label><input type="email" id="email" required></div>
+            <div class="form-group"><label>Full Name:</label><input type="text" id="fullname" required></div>
+            <div class="form-group"><label>Role:</label><input type="text" id="domainrole" required></div>
+            <button type="submit">Add User</button>
+        </form>
+        <h2 style="margin-top: 40px;">Recorded Users</h2>
+        <table>
+            <thead><tr><th>ID</th><th>Email</th><th>Full Name</th><th>Role</th><th>Action</th></tr></thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+    <script>
+        const API_URL = "https://fullstack-java-backend-mz16.onrender.com";
+        const token = localStorage.getItem("token");
+        if (!token) {
+            window.location.href = "login.html";
+        }
+        
+        const headers = { 
+            "Content-Type": "application/json", 
+            "Authorization": "Bearer " + token 
+        };
+
+        let currentData = [];
+        let editId = null;
+
+        async function loadData() {
+            try {
+                const res = await fetch(API_URL, { method: "GET", headers, cache: 'no-store' });
+                if (!res.ok) {
+                    const errorText = await res.text();
+                    console.error("Backend Error (GET):", res.status, errorText);
+                    document.getElementById("tableBody").innerHTML = `<tr><td colspan="5" style="color:red">Error: ${res.status} - ${errorText}</td></tr>`;
+                    return;
+                }
+                
+                currentData = await res.json();
+                const tbody = document.getElementById("tableBody");
+                tbody.innerHTML = "";
+                
+                currentData.forEach(item => {
+                    tbody.innerHTML += `<tr>
+                        <td>${item.id}</td>
+                        <td>${item.email || '-'}</td>
+                        <td>${item.fullname || '-'}</td>
+                        <td>${item.domainrole || '-'}</td>
+                        <td>
+                            <button style="background: #1e3a8a; padding: 5px 10px; color: white; border: none; border-radius: 3px; cursor: pointer;" onclick="editData(${item.id})">Edit</button>
+                            <button class="delete-btn" onclick="deleteData(${item.id})">Delete</button>
+                        </td>
+                    </tr>`;
+                });
+            } catch (e) {
+                console.error("Fetch Error (GET):", e);
+            }
+        }
+
+        document.getElementById("dataForm").onsubmit = async (e) => {
+            e.preventDefault();
+            
+            // To satisfy the backend User entity, a password is required. 
+            // Since there's no password field in the HTML, we set a default one.
+            const payload = {
+                email: document.getElementById("email").value,
+                password: "DefaultPassword123!", 
+                fullname: document.getElementById("fullname").value,
+                domainrole: document.getElementById("domainrole").value
+            };
+            
+            const method = editId ? "PUT" : "POST";
+            const url = editId ? `${API_URL}/${editId}` : API_URL;
+
+            try {
+                const res = await fetch(url, { 
+                    method: method, 
+                    headers: headers, 
+                    body: JSON.stringify(payload) 
+                });
+                
+                if (!res.ok) {
+                    const errorText = await res.text();
+                    console.error(`Backend Error (${method}):`, res.status, errorText);
+                    alert(`Failed to save! Error ${res.status}: ${errorText}`);
+                    return;
+                }
+                
+                document.getElementById("dataForm").reset();
+                document.querySelector("button[type='submit']").innerText = "Add User";
+                editId = null;
+                
+                // Refresh table
+                loadData();
+            } catch (e) {
+                console.error(`Fetch Error (${method}):`, e);
+                alert("Network error. See console for details.");
+            }
+        };
+
+        window.editData = function(id) {
+            const item = currentData.find(d => d.id === id);
+            if (!item) return;
+            
+            editId = item.id;
+            document.getElementById("email").value = item.email;
+            document.getElementById("fullname").value = item.fullname;
+            document.getElementById("domainrole").value = item.domainrole;
+            
+            document.querySelector("button[type='submit']").innerText = "Update User";
+        };
+
+        window.deleteData = async function(id) {
+            if (!confirm("Are you sure you want to delete this user?")) return;
+            try {
+                const res = await fetch(`${API_URL}/${id}`, { method: "DELETE", headers });
+                if (!res.ok) {
+                    const errorText = await res.text();
+                    console.error("Backend Error (DELETE):", res.status, errorText);
+                    alert(`Failed to delete! Error ${res.status}: ${errorText}`);
+                    return;
+                }
+                loadData();
+            } catch (e) {
+                console.error("Fetch Error (DELETE):", e);
+            }
+        }
+
+        loadData();
+    </script>
+</body>
+</html>

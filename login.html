@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>NeuroSync Login</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+        body { 
+            background-color: #111; 
+            background-image: 
+                radial-gradient(circle at center, #1a1a1a 0%, #000 100%),
+                repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(226, 54, 54, 0.05) 40px, rgba(226, 54, 54, 0.05) 42px),
+                repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(0, 51, 204, 0.05) 40px, rgba(0, 51, 204, 0.05) 42px);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        nav { 
+            background: linear-gradient(90deg, #b31b1b, #e23636, #0033cc); 
+            padding: 15px; 
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(226, 54, 54, 0.4);
+        }
+        
+        nav a { 
+            color: white; 
+            text-decoration: none; 
+            margin: 0 15px; 
+            font-size: 18px; 
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        
+        nav a:hover { 
+            color: #fff;
+            text-shadow: 0 0 10px #fff, 0 0 20px #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 400px;
+            margin: 60px auto;
+            background: rgba(20, 20, 20, 0.85);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(226, 54, 54, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(0, 51, 204, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 { 
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            color: #e23636;
+            margin-bottom: 25px;
+            text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        label {
+            font-weight: 600;
+            color: #ddd;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            background: #222;
+            color: #fff;
+            border: 1px solid #444;
+            border-radius: 5px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #0033cc;
+            box-shadow: 0 0 8px rgba(0, 51, 204, 0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #e23636, #b31b1b);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(226, 54, 54, 0.4);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #0033cc, #002299);
+            box-shadow: 0 4px 15px rgba(0, 51, 204, 0.6);
+            transform: translateY(-2px);
+        }
+
+        #login-error {
+            color: #ff4444;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #login-success {
+            color: #00e676;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        p {
+            text-align: center;
+            margin-top: 20px;
+            color: #aaa;
+        }
+
+        p a {
+            color: #e23636;
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        p a:hover {
+            color: #0033cc;
+            text-decoration: underline;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+    </nav>
+
+    <div class="container">
+
+        <h1>NeuroSync Login</h1>
+
+        <form id="login-form">
+
+            <label>Email</label><br>
+            <input type="email" id="login-email" placeholder="Enter Email" required>
+            <br><br>
+
+            <label>Password</label><br>
+            <input type="password" id="login-password" placeholder="Enter Password" required>
+            <br><br>
+
+            <div id="login-error"></div>
+            <div id="login-success"></div>
+
+            <br>
+
+            <button type="submit" id="login-btn">LOGIN</button>
+
+        </form>
+
+        <p>
+            Don't have an account?
+            <a href="register.html">Register Here</a>
+        </p>
+
+    </div>
+
+    <script>
+
+        const API_BASE = "https://fullstack-java-backend-mz16.onrender.com";
+
+        document.getElementById("login-form").addEventListener("submit", async function (e) {
+
+            e.preventDefault();
+
+            const email = document.getElementById("login-email").value.trim();
+            const password = document.getElementById("login-password").value;
+
+            const error = document.getElementById("login-error");
+            const success = document.getElementById("login-success");
+            const btn = document.getElementById("login-btn");
+
+            error.innerHTML = "";
+            success.innerHTML = "";
+
+            if (email === "" || password === "") {
+
+                error.innerHTML = "Please enter Email and Password.";
+                return;
+
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = "Logging in...";
+
+            try {
+
+                const response = await fetch(API_BASE + "/auth/login", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+
+                });
+
+                if (response.ok) {
+
+                    const data = await response.json();
+                    const token = data.token;
+
+                    console.log("JWT Token:", token);
+
+                    localStorage.setItem("token", token);
+
+                    success.innerHTML = "Login Successful!";
+
+                    setTimeout(function () {
+                        window.location.href = "dashboard.html";
+                    }, 1500);
+
+                } else {
+                    const msg = await response.text();
+
+                    error.innerHTML = msg || "Invalid Email or Password.";
+
+                }
+
+            } catch (err) {
+
+                error.innerHTML = "Cannot connect to Backend.";
+
+                console.log(err);
+
+            } finally {
+
+                btn.disabled = false;
+                btn.innerHTML = "LOGIN";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

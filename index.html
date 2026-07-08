@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>NeuroSync Dashboard</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+        body { 
+            background-color: #111; 
+            background-image: 
+                radial-gradient(circle at center, #1a1a1a 0%, #000 100%),
+                repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(226, 54, 54, 0.05) 40px, rgba(226, 54, 54, 0.05) 42px),
+                repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(0, 51, 204, 0.05) 40px, rgba(0, 51, 204, 0.05) 42px);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        nav { 
+            background: linear-gradient(90deg, #b31b1b, #e23636, #0033cc); 
+            padding: 15px; 
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(226, 54, 54, 0.4);
+        }
+        
+        nav a { 
+            color: white; 
+            text-decoration: none; 
+            margin: 0 15px; 
+            font-size: 18px; 
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        
+        nav a:hover { 
+            color: #fff;
+            text-shadow: 0 0 10px #fff, 0 0 20px #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 80px auto;
+            background: rgba(20, 20, 20, 0.85);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(226, 54, 54, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(0, 51, 204, 0.2);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+        
+        h1 { 
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            color: #e23636;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        h2 { color: #fff; margin-bottom: 30px;}
+        
+        button {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #e23636, #b31b1b);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(226, 54, 54, 0.4);
+        }
+        
+        button:hover { 
+            background: linear-gradient(135deg, #0033cc, #002299);
+            box-shadow: 0 4px 15px rgba(0, 51, 204, 0.6);
+            transform: translateY(-2px);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="users.html">Users</a>
+        <a href="sessions.html">Sessions</a>
+        <a href="readings.html">Readings</a>
+        <a href="plans.html">Plans</a>
+        <a href="scores.html">Scores</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+    </nav>
+
+    <div class="container">
+
+        <h1>Welcome to NeuroSync</h1>
+
+        <h2>Login Successful ✅</h2>
+
+
+
+        <br><br>
+
+        <button onclick="logout()">Logout</button>
+
+    </div>
+
+    <script>
+
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+
+            alert("Please Login First");
+
+            window.location.href = "login.html";
+
+        }
+
+console.log("JWT Token:", token);
+
+
+
+        function logout() {
+
+            localStorage.removeItem("token");
+
+            alert("Logged Out Successfully");
+
+            window.location.href = "login.html";
+
+        }
+
+    </script>
+
+
+</body>
+</html> 
+
+</body>
+
+</html>
